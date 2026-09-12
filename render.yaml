@@ -1,0 +1,100 @@
+services:
+  - type: web
+    name: fam-gateway-v3
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_URL
+        sync: false
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: APP_KEY
+        sync: false
+      - key: RUN_MIGRATIONS
+        value: "true"
+      - key: DB_CONNECTION
+        value: supabase
+      - key: DB_CACHE_CONNECTION
+        value: supabase
+      - key: CACHE_STORE
+        value: database
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_CONNECTION
+        value: supabase
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: DB_QUEUE_CONNECTION
+        value: supabase
+      - key: SUPABASE_DB_URL
+        sync: false
+      - key: SUPABASE_DB_HOST
+        sync: false
+      - key: SUPABASE_DB_PORT
+        value: "5432"
+      - key: SUPABASE_DB_DATABASE
+        value: postgres
+      - key: SUPABASE_DB_USERNAME
+        value: postgres
+      - key: SUPABASE_DB_PASSWORD
+        sync: false
+      - key: SUPABASE_DB_SSLMODE
+        value: require
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: FIREBASE_API_KEY
+        sync: false
+      - key: FIREBASE_AUTH_DOMAIN
+        sync: false
+      - key: FIREBASE_STORAGE_BUCKET
+        sync: false
+      - key: FIREBASE_MESSAGING_SENDER_ID
+        sync: false
+      - key: FIREBASE_APP_ID
+        sync: false
+      - key: IMAP_HOST
+        value: imap.gmail.com
+      - key: IMAP_PORT
+        value: "993"
+      - key: IMAP_PROTOCOL
+        value: ssl
+      - key: IMAP_VALIDATE_TLS
+        value: "true"
+      - key: IMAP_LOOKBACK_DAYS
+        value: "2"
+      - key: IMAP_MAX_EMAILS
+        value: "25"
+      - key: SUBSCRIPTION_UPI_ID
+        sync: false
+      - key: SUBSCRIPTION_GMAIL_USER
+        sync: false
+      - key: SUBSCRIPTION_GMAIL_APP_PASSWORD
+        sync: false
+      - key: SUBSCRIPTION_IMAP_HOST
+        value: imap.gmail.com
+      - key: SUBSCRIPTION_IMAP_PORT
+        value: "993"
+      - key: SUBSCRIPTION_IMAP_VALIDATE_TLS
+        value: "true"
+      - key: SUBSCRIPTION_IMAP_LOOKBACK_DAYS
+        value: "2"
+      - key: SUBSCRIPTION_IMAP_MAX_EMAILS
+        value: "25"
+      - key: CLOUDFLARE_SCHEDULER_SECRET
+        sync: false
+      - key: CLOUDFLARE_SCHEDULER_MAX_SKEW
+        value: "300"
+      - key: CLOUDFLARE_SCHEDULER_QUEUE_MAX_JOBS
+        value: "5"
+      - key: CLOUDFLARE_SCHEDULER_QUEUE_TIMEOUT
+        value: "20"
